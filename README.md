@@ -70,6 +70,8 @@ Alternatively, run the convenience script from the project root:
 ./start_app.sh
 ```
 
+`start_app.sh` installs dependencies, checks whether the cached data is already fresh for the day, and starts the app. Data is fetched at most once per day at or after 10:00 AM America/New_York time (EST/EDT).
+
 ## Configuration
 
 ### Asset list
@@ -126,7 +128,7 @@ Period cells are shaded based on percentage change:
 | `code/ticker_updater.py` | Find and add missing tickers in `data_files/tickers.csv` |
 | `code/example_usage.py` | Print sample analysis output without calling live APIs |
 | `app/streamlit_app.py` | Run the interactive Streamlit dashboard |
-| `start_app.sh` | Install dependencies, prefetch data, and start the app |
+| `start_app.sh` | Install dependencies, fetch data once daily at 10 AM EST if needed, and start the app |
 
 ## Data Sources
 
