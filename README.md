@@ -4,7 +4,7 @@ A Python toolkit and Streamlit dashboard for analyzing price performance of stoc
 
 ## Overview
 
-This repository fetches historical market data from public APIs (Twelve Data for stocks/ETFs and Coinbase Pro for crypto), caches the results, and serves them through a fast, interactive Streamlit dashboard. The dashboard visualizes each asset's current price and percentage change across selectable periods in a color-coded heatmap matrix.
+This repository fetches historical market data from public APIs (Yahoo Finance via `yfinance` for stocks/ETFs and CoinGecko for crypto), caches the results, and serves them through a fast, interactive Streamlit dashboard. The dashboard tracks 120 high-growth assets—50 stocks, 50 ETFs, and 20 cryptocurrencies—visualizing current price and percentage change across selectable periods in a color-coded heatmap matrix, plus a full watchlist with stock fundamentals.
 
 ## Features
 
@@ -24,10 +24,14 @@ Claude_Code_Stock_Analysis/
 │   ├── streamlit_app_old.py    # Previous version of the dashboard
 │   └── README.md               # App-specific documentation
 ├── code/
-│   ├── data_fetcher.py         # API clients and price analysis logic
-│   ├── data_prefetcher.py      # Batch fetch all assets and cache results
+│   ├── data_fetcher.py         # Yahoo Finance / CoinGecko fetchers and analysis logic
+│   ├── data_prefetcher.py      # Batch fetch all 120 assets and cache results
+│   ├── scheduler.py            # Daily 10 AM refresh scheduler
 │   ├── ticker_updater.py       # Maintain / update data_files/tickers.csv
 │   └── example_usage.py        # Example analysis output without API calls
+├── scripts/
+│   ├── run_daily_refresh.sh    # One-shot cron script for daily refresh
+│   └── update_watchlist.py     # Updates the Canvas watchlist with live data
 ├── data_files/
 │   ├── tickers.csv             # Asset names, tickers, and categories
 │   └── asset_data_cache.json   # Cached API results (generated after prefetch)
@@ -89,13 +93,12 @@ SPDR S&P 500 ETF,SPY,ETF
 
 ### API keys
 
-- **Stocks & ETFs**: Data comes from the [Twelve Data API](https://twelvedata.com). The code includes a default demo key, but you should set your own key as an environment variable:
+- **Stocks & ETFs**: No API key required; data is fetched from Yahoo Finance via `yfinance`.
+- **Crypto**: The public CoinGecko API does not require a key, but it has a rate limit. For more reliable daily refreshes with 20 cryptos, consider signing up for a free CoinGecko API key and setting it in the environment:
 
   ```bash
-  export TWELVE_DATA_API_KEY="your_twelve_data_api_key"
+  export COINGECKO_API_KEY="your_coingecko_api_key"
   ```
-
-- **Crypto**: Data comes from the public [Coinbase Pro](https://docs.cloud.coinbase.com/exchange/reference/exchangerestapi_getproductcandles) candles endpoint and does not require an API key.
 
 ## Usage
 
@@ -127,8 +130,25 @@ Period cells are shaded based on percentage change:
 
 ## Data Sources
 
-- **Stocks & ETFs**: [Twelve Data](https://twelvedata.com)
-- **Crypto**: [Coinbase Pro Exchange API](https://docs.cloud.coinbase.com/exchange)
+- **Stocks & ETFs**: [Yahoo Finance](https://finance.yahoo.com) via the `yfinance` Python library
+- **Crypto**: [CoinGecko API](https://www.coingecko.com/en/api)
+
+## Daily Refresh
+
+A built-in scheduler runs the data refresh once a day at 10:00 AM system time:
+
+```bash
+python3 code/scheduler.py
+```
+
+For a production-style cron job, use the included shell script:
+
+```bash
+# Add this to your crontab (runs at 10:00 AM EST daily)
+0 10 * * * /Users/gabe/Desktop/DS_Projects/Claude_Code_Stock_Analysis/scripts/run_daily_refresh.sh
+```
+
+The refresh pulls ~120 assets from Yahoo Finance and CoinGecko and writes the results to `data_files/asset_data_cache.json`.
 
 ## Notes
 

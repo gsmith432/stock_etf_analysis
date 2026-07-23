@@ -77,8 +77,8 @@ Example period cell:
 
 ## Data Sources
 
-- **Stocks & ETFs**: Twelve Data API
-- **Crypto**: Coinbase Pro API
+- **Stocks & ETFs**: Yahoo Finance via `yfinance`
+- **Crypto**: CoinGecko API
 - **Asset List**: `../data_files/tickers.csv`
 
 ## Notes

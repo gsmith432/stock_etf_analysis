@@ -80,7 +80,7 @@ def fetch_all_asset_data() -> Dict[str, Any]:
         print(f"[{i}/{len(tickers_data)}] Fetching {asset_name} ({ticker}) [{category}]...")
         
         try:
-            analysis = analyze_price_performance(ticker, is_crypto=is_crypto)
+            analysis = analyze_price_performance(ticker, category=category)
             
             if analysis and 'periods' in analysis:
                 results['assets'][asset_name] = {

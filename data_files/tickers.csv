@@ -1,35 +1,121 @@
 Asset,Ticker,Category
-Meta,META,Stock
-Google,GOOGL,Stock
-Apple,AAPL,Stock
+NVIDIA,NVDA,Stock
+Arista Networks,ANET,Stock
+Credo Technology,CRDO,Stock
+Broadcom,AVGO,Stock
+Mastercard,MA,Stock
+Alphabet,GOOGL,Stock
+Netflix,NFLX,Stock
+Micron Technology,MU,Stock
+PTC Inc.,PTC,Stock
+Eli Lilly,LLY,Stock
+DexCom,DXCM,Stock
+Meta Platforms,META,Stock
+Analog Devices,ADI,Stock
+Clear Secure,YOU,Stock
+Palantir,PLTR,Stock
+Kinsale Capital,KNSL,Stock
+Vertiv,VRT,Stock
+Intuitive Surgical,ISRG,Stock
+EverQuote,EVER,Stock
+Duolingo,DUOL,Stock
+Rambus,RMBS,Stock
+Elite Pharmaceuticals,ELTP,Stock
+Dave Inc.,DAVE,Stock
+BeOne Medicines,BEIGF,Stock
+Allstate Corp,ALL-PJ,Stock
+Astera Labs,ALAB,Stock
+Reddit,RDDT,Stock
+ServiceNow,NOW,Stock
+Veeva Systems,VEEV,Stock
+CorMedix,CRMD,Stock
+Envela,ELA,Stock
+Krystal Biotech,KRYS,Stock
+Addus HomeCare,ADUS,Stock
+Amphenol,APH,Stock
+Southern Copper,SCCO,Stock
+Alnylam,ALNY,Stock
+Dell Technologies,DELL,Stock
+Berkshire Hathaway,BRK-B,Stock
+Five Below,FIVE,Stock
+Neurocrine Biosciences,NBIX,Stock
+KLA,KLAC,Stock
+Advanced Micro Devices,AMD,Stock
+Hamilton Insurance,HG,Stock
+Garmin,GRMN,Stock
+Brinker International,EAT,Stock
+BillionToOne,BLLN,Stock
+AppFolio,APPF,Stock
+HCI Group,HCII,Stock
+Farmers & Merchants Bancorp,FMCB,Stock
+Elastic,ESTC,Stock
+Invesco QQQ Trust,QQQ,ETF
+Vanguard Growth ETF,VUG,ETF
+SPDR Portfolio S&P 500 ETF,SPYM,ETF
+iShares Core MSCI EM ETF,IEMG,ETF
+Vanguard Information Technology ETF,VGT,ETF
+iShares Russell 1000 Growth ETF,IWF,ETF
+iShares Core S&P Small-Cap ETF,IJR,ETF
+Invesco NASDAQ 100 ETF,QQQM,ETF
+iShares Russell 2000 ETF,IWM,ETF
+Vanguard Small-Cap ETF,VB,ETF
+Vanguard Total World Stock ETF,VT,ETF
+iShares S&P 500 Growth ETF,IVW,ETF
+Schwab Large-Cap Growth ETF,SCHG,ETF
+iShares Russell Midcap ETF,IWR,ETF
+SPDR Portfolio S&P 500 Growth ETF,SPYG,ETF
+iShares Semiconductor ETF,SOXX,ETF
+Vanguard Russell 1000 Growth ETF,VONG,ETF
+iShares Core Dividend Growth ETF,DGRO,ETF
+Vanguard Small-Cap Value ETF,VBR,ETF
+ProShares UltraPro QQQ,TQQQ,ETF
+Vanguard Mega Cap Growth ETF,MGK,ETF
+iShares Core S&P U.S. Growth ETF,IUSG,ETF
+Vanguard Extended Market ETF,VXF,ETF
+Avantis U.S. Small Cap Value ETF,AVUV,ETF
+iShares MSCI Emerging Markets ETF,EEM,ETF
+Technology Select Sector SPDR ETF,XLK,ETF
+VanEck Semiconductor ETF,SMH,ETF
+Vanguard Small-Cap Growth ETF,VBK,ETF
+ARK Innovation ETF,ARKK,ETF
+iShares Expanded Tech-Software ETF,IGV,ETF
+First Trust NASDAQ Cybersecurity ETF,CIBR,ETF
+iShares Russell 2000 Growth ETF,IWO,ETF
+iShares U.S. Aerospace & Defense ETF,ITA,ETF
+First Trust Clean Edge Smart Grid ETF,GRID,ETF
+Fidelity Wise Origin Bitcoin Fund,FBTC,ETF
+First Trust RBA Industrial Renaissance ETF,AIRR,ETF
+JPMorgan Active Growth ETF,JGRO,ETF
+iShares Future AI & Tech ETF,ARTY,ETF
+iShares Exponential Technologies ETF,XT,ETF
+iShares U.S. Technology ETF,IYW,ETF
+Fidelity MSCI Information Technology ETF,FTEC,ETF
+iShares MSCI Taiwan ETF,EWT,ETF
+SPDR S&P Semiconductor ETF,XSD,ETF
+Invesco Semiconductors ETF,PSI,ETF
+Invesco PHLX Semiconductor ETF,SOXQ,ETF
+ProShares Ultra QQQ,QLD,ETF
+T. Rowe Price Blue Chip Growth ETF,TCHP,ETF
+Fidelity Blue Chip Growth ETF,FBCG,ETF
+iShares Global Tech ETF,IXN,ETF
+Fidelity Nasdaq Composite ETF,ONEQ,ETF
 Bitcoin,bitcoin,Crypto
 Ethereum,ethereum,Crypto
 Solana,solana,Crypto
 XRP,ripple,Crypto
-Tesla,TSLA,Stock
-Microsoft,MSFT,Stock
-Dogecoin,dogecoin,Crypto
-SPDR S&P 500 ETF,SPY,ETF
-Invesco QQQ Trust,QQQ,ETF
-Vanguard Total Stock Market ETF,VTI,ETF
-iShares Core S&P 500 ETF,IVV,ETF
-Vanguard S&P 500 ETF,VOO,ETF
-Vanguard Total Bond Market ETF,BND,ETF
-iShares MSCI Emerging Markets ETF,EEM,ETF
-iShares Russell 2000 ETF,IWM,ETF
-Vanguard FTSE Developed Markets ETF,VEA,ETF
-iShares Core MSCI EAFE ETF,IEFA,ETF
-Financial Select Sector SPDR Fund,XLF,ETF
-Technology Select Sector SPDR Fund,XLK,ETF
-Energy Select Sector SPDR Fund,XLE,ETF
-Health Care Select Sector SPDR Fund,XLV,ETF
-ARK Innovation ETF,ARKK,ETF
-iShares 20+ Year Treasury Bond ETF,TLT,ETF
-SPDR Gold Shares,GLD,ETF
-VanEck Vectors Gold Miners ETF,GDX,ETF
-iShares Biotechnology ETF,IBB,ETF
-Real Estate Select Sector SPDR Fund,XLRE,ETF
-Vanguard Real Estate ETF,VNQ,ETF
-S&P 500,,ETF
-Technology Sector,XLK,ETF
-Healthcare ETF,XLV,ETF
+Hyperliquid,hyperliquid,Crypto
+Aave,aave,Crypto
+Uniswap,uniswap,Crypto
+Chainlink,chainlink,Crypto
+Sui,sui,Crypto
+Bittensor,bittensor,Crypto
+Ondo Finance,ondo-finance,Crypto
+Render,render-token,Crypto
+Avalanche,avalanche-2,Crypto
+BNB,binancecoin,Crypto
+TON,the-open-network,Crypto
+Arbitrum,arbitrum,Crypto
+Optimism,optimism,Crypto
+NEAR,near,Crypto
+Kaspa,kaspa,Crypto
+Pump.fun,pump-fun,Crypto
