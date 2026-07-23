@@ -1,0 +1,35 @@
+Asset,Ticker,Category
+Meta,META,Stock
+Google,GOOGL,Stock
+Apple,AAPL,Stock
+Bitcoin,bitcoin,Crypto
+Ethereum,ethereum,Crypto
+Solana,solana,Crypto
+XRP,ripple,Crypto
+Tesla,TSLA,Stock
+Microsoft,MSFT,Stock
+Dogecoin,dogecoin,Crypto
+SPDR S&P 500 ETF,SPY,ETF
+Invesco QQQ Trust,QQQ,ETF
+Vanguard Total Stock Market ETF,VTI,ETF
+iShares Core S&P 500 ETF,IVV,ETF
+Vanguard S&P 500 ETF,VOO,ETF
+Vanguard Total Bond Market ETF,BND,ETF
+iShares MSCI Emerging Markets ETF,EEM,ETF
+iShares Russell 2000 ETF,IWM,ETF
+Vanguard FTSE Developed Markets ETF,VEA,ETF
+iShares Core MSCI EAFE ETF,IEFA,ETF
+Financial Select Sector SPDR Fund,XLF,ETF
+Technology Select Sector SPDR Fund,XLK,ETF
+Energy Select Sector SPDR Fund,XLE,ETF
+Health Care Select Sector SPDR Fund,XLV,ETF
+ARK Innovation ETF,ARKK,ETF
+iShares 20+ Year Treasury Bond ETF,TLT,ETF
+SPDR Gold Shares,GLD,ETF
+VanEck Vectors Gold Miners ETF,GDX,ETF
+iShares Biotechnology ETF,IBB,ETF
+Real Estate Select Sector SPDR Fund,XLRE,ETF
+Vanguard Real Estate ETF,VNQ,ETF
+S&P 500,,ETF
+Technology Sector,XLK,ETF
+Healthcare ETF,XLV,ETF

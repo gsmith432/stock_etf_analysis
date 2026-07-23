@@ -1,0 +1,883 @@
+{
+  "fetch_timestamp": "2026-07-22T23:29:29.813040",
+  "total_assets": 33,
+  "successful_fetches": 13,
+  "failed_fetches": 20,
+  "assets": {
+    "Meta": {
+      "ticker": "META",
+      "is_crypto": false,
+      "category": "Stock",
+      "analysis": {
+        "symbol": "META",
+        "current_price": 627.17,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 656.73,
+            "price_change": -29.56,
+            "percent_change": -4.5,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 612.91,
+            "price_change": 14.26,
+            "percent_change": 2.33,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 585.39,
+            "price_change": 41.78,
+            "percent_change": 7.14,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 638.18,
+            "price_change": -11.01,
+            "percent_change": -1.73,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 666.47,
+            "price_change": -39.3,
+            "percent_change": -5.9,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 704.87,
+            "price_change": -77.7,
+            "percent_change": -11.02,
+            "actual_days_back": 365
+          },
+          "2_year": {
+            "historical_price": 287.6,
+            "price_change": 339.57,
+            "percent_change": 118.07,
+            "actual_days_back": 730
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "Google": {
+      "ticker": "GOOGL",
+      "is_crypto": false,
+      "category": "Stock",
+      "analysis": {
+        "symbol": "GOOGL",
+        "current_price": 342.09,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 352.51,
+            "price_change": -10.42,
+            "percent_change": -2.96,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 361.21,
+            "price_change": -19.12,
+            "percent_change": -5.29,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 363.31,
+            "price_change": -21.22,
+            "percent_change": -5.84,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 303.55,
+            "price_change": 38.54,
+            "percent_change": 12.7,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 281.48,
+            "price_change": 60.61,
+            "percent_change": 21.53,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 191.33,
+            "price_change": 150.76,
+            "percent_change": 78.8,
+            "actual_days_back": 365
+          },
+          "2_year": {
+            "historical_price": 129.08,
+            "price_change": 213.01,
+            "percent_change": 165.02,
+            "actual_days_back": 730
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "Apple": {
+      "ticker": "AAPL",
+      "is_crypto": false,
+      "category": "Stock",
+      "analysis": {
+        "symbol": "AAPL",
+        "current_price": 325.89,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 317.31,
+            "price_change": 8.58,
+            "percent_change": 2.7,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 294.38,
+            "price_change": 31.51,
+            "percent_change": 10.7,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 301.54,
+            "price_change": 24.35,
+            "percent_change": 8.08,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 255.76,
+            "price_change": 70.13,
+            "percent_change": 27.42,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 271.4,
+            "price_change": 54.49,
+            "percent_change": 20.08,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 232.47,
+            "price_change": 93.42,
+            "percent_change": 40.19,
+            "actual_days_back": 365
+          },
+          "2_year": {
+            "historical_price": 177.23,
+            "price_change": 148.66,
+            "percent_change": 83.88,
+            "actual_days_back": 730
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "Bitcoin": {
+      "ticker": "bitcoin",
+      "is_crypto": true,
+      "category": "Crypto",
+      "analysis": {
+        "symbol": "bitcoin",
+        "current_price": 65631.68,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 63770.6,
+            "price_change": 1861.08,
+            "percent_change": 2.92,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 63175.25,
+            "price_change": 2456.43,
+            "percent_change": 3.89,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 62644.86,
+            "price_change": 2986.82,
+            "percent_change": 4.77,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 77461.8,
+            "price_change": -11830.12,
+            "percent_change": -15.27,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 89082.17,
+            "price_change": -23450.49,
+            "percent_change": -26.32,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 116683.79,
+            "price_change": -51052.11,
+            "percent_change": -43.75,
+            "actual_days_back": 349
+          },
+          "2_year": {
+            "historical_price": 116683.79,
+            "price_change": -51052.11,
+            "percent_change": -43.75,
+            "actual_days_back": 349
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "Ethereum": {
+      "ticker": "ethereum",
+      "is_crypto": true,
+      "category": "Crypto",
+      "analysis": {
+        "symbol": "ethereum",
+        "current_price": 1924.16,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 1863.17,
+            "price_change": 60.99,
+            "percent_change": 3.27,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 1743.82,
+            "price_change": 180.34,
+            "percent_change": 10.34,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 1665.04,
+            "price_change": 259.12,
+            "percent_change": 15.56,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 2315.81,
+            "price_change": -391.65,
+            "percent_change": -16.91,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 2948.86,
+            "price_change": -1024.7,
+            "percent_change": -34.75,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 4011.0,
+            "price_change": -2086.84,
+            "percent_change": -52.03,
+            "actual_days_back": 349
+          },
+          "2_year": {
+            "historical_price": 4011.0,
+            "price_change": -2086.84,
+            "percent_change": -52.03,
+            "actual_days_back": 349
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "Solana": {
+      "ticker": "solana",
+      "is_crypto": true,
+      "category": "Crypto",
+      "analysis": {
+        "symbol": "solana",
+        "current_price": 77.45,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 75.26,
+            "price_change": 2.19,
+            "percent_change": 2.91,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 77.99,
+            "price_change": -0.54,
+            "percent_change": -0.69,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 69.6,
+            "price_change": 7.85,
+            "percent_change": 11.28,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 86.22,
+            "price_change": -8.77,
+            "percent_change": -10.17,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 127.02,
+            "price_change": -49.57,
+            "percent_change": -39.03,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 176.84,
+            "price_change": -99.39,
+            "percent_change": -56.2,
+            "actual_days_back": 349
+          },
+          "2_year": {
+            "historical_price": 176.84,
+            "price_change": -99.39,
+            "percent_change": -56.2,
+            "actual_days_back": 349
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "XRP": {
+      "ticker": "ripple",
+      "is_crypto": true,
+      "category": "Crypto",
+      "analysis": {
+        "symbol": "ripple",
+        "current_price": 1.14,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 1.09,
+            "price_change": 0.05,
+            "percent_change": 4.5,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 1.09,
+            "price_change": 0.04,
+            "percent_change": 3.9,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 1.11,
+            "price_change": 0.03,
+            "percent_change": 2.38,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 1.43,
+            "price_change": -0.3,
+            "percent_change": -20.83,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 1.91,
+            "price_change": -0.78,
+            "percent_change": -40.61,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 3.29,
+            "price_change": -2.15,
+            "percent_change": -65.46,
+            "actual_days_back": 349
+          },
+          "2_year": {
+            "historical_price": 3.29,
+            "price_change": -2.15,
+            "percent_change": -65.46,
+            "actual_days_back": 349
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "Tesla": {
+      "ticker": "TSLA",
+      "is_crypto": false,
+      "category": "Stock",
+      "analysis": {
+        "symbol": "TSLA",
+        "current_price": 374.01,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 394.76,
+            "price_change": -20.75,
+            "percent_change": -5.26,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 425.3,
+            "price_change": -51.29,
+            "percent_change": -12.06,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 408.95,
+            "price_change": -34.94,
+            "percent_change": -8.54,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 395.01,
+            "price_change": -21.0,
+            "percent_change": -5.32,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 440.1,
+            "price_change": -66.09,
+            "percent_change": -15.02,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 378.17,
+            "price_change": -4.16,
+            "percent_change": -1.1,
+            "actual_days_back": 365
+          },
+          "2_year": {
+            "historical_price": 233.19,
+            "price_change": 140.82,
+            "percent_change": 60.39,
+            "actual_days_back": 730
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "Microsoft": {
+      "ticker": "MSFT",
+      "is_crypto": false,
+      "category": "Stock",
+      "analysis": {
+        "symbol": "MSFT",
+        "current_price": 390.34,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 390.99,
+            "price_change": -0.65,
+            "percent_change": -0.17,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 384.28,
+            "price_change": 6.06,
+            "percent_change": 1.58,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 411.74,
+            "price_change": -21.4,
+            "percent_change": -5.2,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 401.86,
+            "price_change": -11.52,
+            "percent_change": -2.87,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 525.76,
+            "price_change": -135.42,
+            "percent_change": -25.76,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 413.29,
+            "price_change": -22.95,
+            "percent_change": -5.55,
+            "actual_days_back": 365
+          },
+          "2_year": {
+            "historical_price": 322.46,
+            "price_change": 67.88,
+            "percent_change": 21.05,
+            "actual_days_back": 730
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "Dogecoin": {
+      "ticker": "dogecoin",
+      "is_crypto": true,
+      "category": "Crypto",
+      "analysis": {
+        "symbol": "dogecoin",
+        "current_price": 0.07,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 0.07,
+            "price_change": 0.0,
+            "percent_change": 0.32,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 0.07,
+            "price_change": -0.0,
+            "percent_change": -0.43,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 0.08,
+            "price_change": -0.01,
+            "percent_change": -7.92,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 0.1,
+            "price_change": -0.03,
+            "percent_change": -26.31,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 0.12,
+            "price_change": -0.05,
+            "percent_change": -41.49,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 0.23,
+            "price_change": -0.16,
+            "percent_change": -68.5,
+            "actual_days_back": 349
+          },
+          "2_year": {
+            "historical_price": 0.23,
+            "price_change": -0.16,
+            "percent_change": -68.5,
+            "actual_days_back": 349
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "SPDR S&P 500 ETF": {
+      "ticker": "SPY",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": {
+        "symbol": "SPY",
+        "current_price": 747.41,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 749.17,
+            "price_change": -1.76,
+            "percent_change": -0.23,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 745.76,
+            "price_change": 1.65,
+            "percent_change": 0.22,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 739.22,
+            "price_change": 8.19,
+            "percent_change": 1.11,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 666.06,
+            "price_change": 81.35,
+            "percent_change": 12.21,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 679.83,
+            "price_change": 67.58,
+            "percent_change": 9.94,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 604.22,
+            "price_change": 143.19,
+            "percent_change": 23.7,
+            "actual_days_back": 365
+          },
+          "2_year": {
+            "historical_price": 438.15,
+            "price_change": 309.26,
+            "percent_change": 70.58,
+            "actual_days_back": 730
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "Invesco QQQ Trust": {
+      "ticker": "QQQ",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": {
+        "symbol": "QQQ",
+        "current_price": 705.35,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 711.74,
+            "price_change": -6.39,
+            "percent_change": -0.9,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 725.17,
+            "price_change": -19.82,
+            "percent_change": -2.73,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 716.07,
+            "price_change": -10.72,
+            "percent_change": -1.5,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 597.26,
+            "price_change": 108.09,
+            "percent_change": 18.1,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 626.05,
+            "price_change": 79.3,
+            "percent_change": 12.67,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 526.85,
+            "price_change": 178.5,
+            "percent_change": 33.88,
+            "actual_days_back": 365
+          },
+          "2_year": {
+            "historical_price": 363.38,
+            "price_change": 341.97,
+            "percent_change": 94.11,
+            "actual_days_back": 730
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "Vanguard Total Stock Market ETF": {
+      "ticker": "VTI",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": {
+        "symbol": "VTI",
+        "current_price": 368.87,
+        "analysis_date": "2026-07-22",
+        "periods": {
+          "7_day": {
+            "historical_price": 369.78,
+            "price_change": -0.91,
+            "percent_change": -0.25,
+            "actual_days_back": 7
+          },
+          "14_day": {
+            "historical_price": 369.27,
+            "price_change": -0.4,
+            "percent_change": -0.11,
+            "actual_days_back": 14
+          },
+          "1_month": {
+            "historical_price": 364.47,
+            "price_change": 4.4,
+            "percent_change": 1.21,
+            "actual_days_back": 30
+          },
+          "3_month": {
+            "historical_price": 327.92,
+            "price_change": 40.95,
+            "percent_change": 12.49,
+            "actual_days_back": 90
+          },
+          "6_month": {
+            "historical_price": 334.08,
+            "price_change": 34.79,
+            "percent_change": 10.41,
+            "actual_days_back": 180
+          },
+          "1_year": {
+            "historical_price": 299.95,
+            "price_change": 68.92,
+            "percent_change": 22.98,
+            "actual_days_back": 365
+          },
+          "2_year": {
+            "historical_price": 217.68,
+            "price_change": 151.19,
+            "percent_change": 69.46,
+            "actual_days_back": 730
+          }
+        }
+      },
+      "fetch_status": "success"
+    },
+    "iShares Core S&P 500 ETF": {
+      "ticker": "IVV",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "Vanguard S&P 500 ETF": {
+      "ticker": "VOO",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "Vanguard Total Bond Market ETF": {
+      "ticker": "BND",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "iShares MSCI Emerging Markets ETF": {
+      "ticker": "EEM",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "iShares Russell 2000 ETF": {
+      "ticker": "IWM",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "Vanguard FTSE Developed Markets ETF": {
+      "ticker": "VEA",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "iShares Core MSCI EAFE ETF": {
+      "ticker": "IEFA",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "Financial Select Sector SPDR Fund": {
+      "ticker": "XLF",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "Technology Select Sector SPDR Fund": {
+      "ticker": "XLK",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "Energy Select Sector SPDR Fund": {
+      "ticker": "XLE",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "Health Care Select Sector SPDR Fund": {
+      "ticker": "XLV",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "ARK Innovation ETF": {
+      "ticker": "ARKK",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "iShares 20+ Year Treasury Bond ETF": {
+      "ticker": "TLT",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "SPDR Gold Shares": {
+      "ticker": "GLD",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "VanEck Vectors Gold Miners ETF": {
+      "ticker": "GDX",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "iShares Biotechnology ETF": {
+      "ticker": "IBB",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "Real Estate Select Sector SPDR Fund": {
+      "ticker": "XLRE",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "Vanguard Real Estate ETF": {
+      "ticker": "VNQ",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "Technology Sector": {
+      "ticker": "XLK",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    },
+    "Healthcare ETF": {
+      "ticker": "XLV",
+      "is_crypto": false,
+      "category": "ETF",
+      "analysis": null,
+      "fetch_status": "failed",
+      "error": "No analysis data returned"
+    }
+  }
+}

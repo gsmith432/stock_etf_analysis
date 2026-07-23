@@ -1,0 +1,340 @@
+import streamlit as st
+import pandas as pd
+import csv
+import sys
+import os
+import json
+
+# Add the project root directory to sys.path to import from code folder
+project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, project_root)
+
+# Period configuration shared across the dashboard
+PERIOD_CONFIG = {
+    '7D': {'key': '7_day', 'days': 7},
+    '14D': {'key': '14_day', 'days': 14},
+    '1M': {'key': '1_month', 'days': 30},
+    '3M': {'key': '3_month', 'days': 90},
+    '6M': {'key': '6_month', 'days': 180},
+    '1Y': {'key': '1_year', 'days': 365},
+    '2Y': {'key': '2_year', 'days': 730},
+}
+
+DEFAULT_PERIODS = ['1M', '3M', '6M', '1Y']
+
+
+def load_cached_data():
+    """Load pre-fetched asset data from cache file."""
+    cache_path = os.path.join(os.path.dirname(__file__), '..', 'data_files', 'asset_data_cache.json')
+
+    try:
+        with open(cache_path, 'r', encoding='utf-8') as file:
+            data = json.load(file)
+        return data
+    except FileNotFoundError:
+        st.error("No cached data found. Please run the data pre-fetcher first.")
+        st.code("python code/data_prefetcher.py")
+        return None
+    except Exception as e:
+        st.error(f"Error loading cached data: {str(e)}")
+        return None
+
+
+@st.cache_data
+def load_category_mapping():
+    """Load the official asset-name/ticker-to-category mapping from tickers.csv."""
+    csv_path = os.path.join(os.path.dirname(__file__), '..', 'data_files', 'tickers.csv')
+    mapping = {}
+    try:
+        with open(csv_path, 'r', encoding='utf-8') as file:
+            reader = csv.reader(file)
+            next(reader)  # Skip header
+            for row in reader:
+                if len(row) >= 3 and row[0].strip() and row[1].strip():
+                    asset_name = row[0].strip()
+                    ticker = row[1].strip()
+                    category = row[2].strip()
+                    mapping[asset_name] = category
+                    mapping[ticker] = category
+    except Exception:
+        pass
+    return mapping
+
+
+def infer_category(asset_name, asset_data, category_mapping):
+    """Infer asset category from cached data when not explicitly stored."""
+    if 'category' in asset_data:
+        return asset_data['category']
+
+    if asset_name in category_mapping:
+        return category_mapping[asset_name]
+
+    ticker = asset_data.get('ticker', '')
+    if ticker in category_mapping:
+        return category_mapping[ticker]
+
+    if asset_data.get('is_crypto', False):
+        return 'Crypto'
+
+    if '-' in ticker or ticker.upper().endswith('USD'):
+        return 'Crypto'
+
+    name_upper = asset_name.upper()
+    if any(keyword in name_upper for keyword in ['ETF', 'FUND', 'TRUST', 'SHARES']):
+        return 'ETF'
+
+    return 'Stock'
+
+
+def interpolate_period_style(value):
+    """Return CSS for a period cell based on its percent change."""
+    if pd.isna(value):
+        return 'background-color: #e9ecef; color: #6c757d;'
+
+    # Clamp to +/- 30% for the color scale
+    clamped = max(-30, min(30, value))
+    ratio = clamped / 30.0
+
+    neutral = (248, 249, 250)
+    green = (212, 237, 218)
+    red = (248, 215, 218)
+
+    if ratio >= 0:
+        r = int(neutral[0] + (green[0] - neutral[0]) * ratio)
+        g = int(neutral[1] + (green[1] - neutral[1]) * ratio)
+        b = int(neutral[2] + (green[2] - neutral[2]) * ratio)
+        text_color = '#155724'
+    else:
+        ratio = -ratio
+        r = int(neutral[0] + (red[0] - neutral[0]) * ratio)
+        g = int(neutral[1] + (red[1] - neutral[1]) * ratio)
+        b = int(neutral[2] + (red[2] - neutral[2]) * ratio)
+        text_color = '#721c24'
+
+    return f'background-color: #{r:02x}{g:02x}{b:02x}; color: {text_color}; font-weight: 500;'
+
+
+def style_period_column(series):
+    """Apply heatmap styling to a period column."""
+    return [interpolate_period_style(v) for v in series]
+
+
+def format_current_cell(value):
+    """Format the current price cell for display."""
+    if pd.isna(value):
+        return 'No Data'
+    return f'${value:,.2f}'
+
+
+def format_period_cell(value):
+    """Format a period cell for display."""
+    if pd.isna(value):
+        return 'No Data'
+    return f'{value:+.2f}%'
+
+
+def build_matrix(cached_data, selected_assets, selected_period_labels):
+    """Build a DataFrame and styled DataFrame for the performance matrix."""
+    period_keys = [PERIOD_CONFIG[label]['key'] for label in selected_period_labels]
+
+    rows = []
+    for asset_name in selected_assets:
+        asset_data = cached_data['assets'].get(asset_name, {})
+        analysis = asset_data.get('analysis')
+
+        if not analysis or 'periods' not in analysis:
+            row = {'Asset': asset_name}
+            row['Current'] = float('nan')
+            for label in selected_period_labels:
+                row[label] = float('nan')
+            rows.append(row)
+            continue
+
+        row = {'Asset': asset_name}
+        row['Current'] = float(analysis.get('current_price', float('nan')))
+
+        for label, key in zip(selected_period_labels, period_keys):
+            period_data = analysis['periods'].get(key, {})
+            if 'error' in period_data:
+                row[label] = float('nan')
+            else:
+                row[label] = float(period_data.get('percent_change', 0))
+
+        rows.append(row)
+
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return df, None
+
+    column_order = ['Asset', 'Current'] + selected_period_labels
+    df = df[column_order]
+
+    styler = df.style \
+        .format(format_current_cell, na_rep='No Data', subset=['Current']) \
+        .format(format_period_cell, na_rep='No Data', subset=selected_period_labels) \
+        .apply(style_period_column, subset=selected_period_labels) \
+        .set_properties(**{'text-align': 'center'}) \
+        .set_properties(subset=['Asset'], **{'text-align': 'left', 'font-weight': 'bold'})
+
+    return df, styler
+
+
+def compute_summary(df, period_labels):
+    """Compute summary statistics from the matrix DataFrame."""
+    values = []
+    for label in period_labels:
+        values.extend(df[label].dropna().tolist())
+
+    if not values:
+        return None, None, None
+
+    avg_change = sum(values) / len(values)
+    gains = [v for v in values if v > 0]
+    losses = [v for v in values if v < 0]
+
+    avg_gain = sum(gains) / len(gains) if gains else 0
+    avg_loss = sum(losses) / len(losses) if losses else 0
+
+    return avg_change, avg_gain, avg_loss
+
+
+def create_performance_matrix():
+    """Create and display the performance matrix."""
+    st.title('Asset Performance Matrix')
+    st.write('Performance analysis across different time periods')
+
+    cached_data = load_cached_data()
+    if not cached_data:
+        return
+
+    category_mapping = load_category_mapping()
+
+    # Group successfully fetched assets by inferred category
+    assets_by_category = {}
+    available_assets = []
+    for name, data in cached_data['assets'].items():
+        if data.get('fetch_status') != 'success':
+            continue
+        category = infer_category(name, data, category_mapping)
+        assets_by_category.setdefault(category, []).append(name)
+        available_assets.append(name)
+
+    if not available_assets:
+        st.error('No successfully fetched asset data available.')
+        st.info('Run the data pre-fetcher to get fresh data:')
+        st.code('python code/data_prefetcher.py')
+        return
+
+    # Sidebar controls
+    st.sidebar.header('Filters')
+
+    categories = sorted(assets_by_category.keys())
+    selected_categories = st.sidebar.multiselect(
+        'Asset Categories',
+        options=categories,
+        default=categories
+    )
+
+    filtered_assets = []
+    for category in selected_categories:
+        filtered_assets.extend(sorted(assets_by_category[category]))
+
+    if not filtered_assets:
+        st.sidebar.warning('No assets match the selected categories.')
+        return
+
+    selected_assets = st.sidebar.multiselect(
+        'Select Assets',
+        options=filtered_assets,
+        default=filtered_assets[:5] if len(filtered_assets) >= 5 else filtered_assets
+    )
+
+    all_period_labels = list(PERIOD_CONFIG.keys())
+    selected_periods = st.sidebar.multiselect(
+        'Time Periods',
+        options=all_period_labels,
+        default=[p for p in DEFAULT_PERIODS if p in all_period_labels]
+    )
+
+    # Cache metadata
+    fetch_time = pd.to_datetime(cached_data['fetch_timestamp']).strftime('%Y-%m-%d %H:%M:%S')
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.metric('Data Last Updated', fetch_time)
+    with col2:
+        st.metric('Total Assets', cached_data['total_assets'])
+    with col3:
+        success_rate = (cached_data['successful_fetches'] / cached_data['total_assets']) * 100
+        st.metric('Success Rate', f'{success_rate:.1f}%')
+
+    if not selected_assets:
+        st.warning('Please select at least one asset to analyze.')
+        return
+
+    if not selected_periods:
+        st.warning('Please select at least one time period.')
+        return
+
+    # Build and display the heatmap matrix
+    df, styled_df = build_matrix(cached_data, selected_assets, selected_periods)
+
+    if df.empty or styled_df is None:
+        st.error('No data could be retrieved for the selected assets.')
+        return
+
+    st.subheader('Performance Matrix')
+    st.dataframe(styled_df, use_container_width=True, hide_index=True)
+
+    # Summary statistics
+    st.subheader('Summary')
+    avg_change, avg_gain, avg_loss = compute_summary(df, selected_periods)
+
+    if avg_change is not None:
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            st.metric('Average Change', f'{avg_change:+.2f}%')
+        with col2:
+            st.metric('Average Gain', f'+{avg_gain:.2f}%' if avg_gain != 0 else '0.00%')
+        with col3:
+            st.metric('Average Loss', f'{avg_loss:.2f}%' if avg_loss != 0 else '0.00%')
+    else:
+        st.info('No data available for summary statistics.')
+
+    # Refresh data hint
+    st.markdown('---')
+    if st.button('Refresh Data', help='Run data pre-fetcher to get latest data'):
+        st.info('Please run the following command to refresh data:')
+        st.code('python code/data_prefetcher.py')
+
+
+def main():
+    """Main Streamlit app function."""
+    st.set_page_config(
+        page_title='Asset Performance Matrix',
+        page_icon='📊',
+        layout='wide'
+    )
+
+    st.markdown("""
+    <style>
+    .stButton > button {
+        width: 100%;
+    }
+    .metric-container {
+        background-color: #f0f2f6;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin: 0.5rem 0;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+    create_performance_matrix()
+
+    st.markdown('---')
+    st.markdown('**Note:** Green = positive change, Red = negative change.')
+    st.markdown('*Data is pre-fetched and cached for better performance.*')
+
+
+if __name__ == '__main__':
+    main()
