@@ -224,27 +224,6 @@ def create_performance_matrix(cached_data):
         return
 
     # Sidebar controls
-    categories = sorted(assets_by_category.keys())
-    selected_categories = st.sidebar.multiselect(
-        'Asset Categories',
-        options=categories,
-        default=categories
-    )
-
-    filtered_assets = []
-    for category in selected_categories:
-        filtered_assets.extend(sorted(assets_by_category[category]))
-
-    if not filtered_assets:
-        st.sidebar.warning('No assets match the selected categories.')
-        return
-
-    selected_assets = st.sidebar.multiselect(
-        'Select Assets',
-        options=filtered_assets,
-        default=filtered_assets[:5] if len(filtered_assets) >= 5 else filtered_assets
-    )
-
     all_period_labels = list(PERIOD_CONFIG.keys())
     selected_periods = st.sidebar.multiselect(
         'Time Periods',
@@ -252,12 +231,53 @@ def create_performance_matrix(cached_data):
         default=[p for p in DEFAULT_PERIODS if p in all_period_labels]
     )
 
-    if not selected_assets:
-        st.warning('Please select at least one asset to analyze.')
-        return
-
     if not selected_periods:
         st.warning('Please select at least one time period.')
+        return
+
+    # Asset view toggle buttons (individual views for each asset type)
+    CATEGORY_LABELS = {
+        'Stock': 'Stocks',
+        'ETF': 'ETFs',
+        'Crypto': 'Crypto',
+    }
+    # Order categories as requested: Stocks, ETFs, Crypto
+    ordered_categories = [cat for cat in ['Stock', 'ETF', 'Crypto'] if cat in assets_by_category]
+    for cat in sorted(assets_by_category.keys()):
+        if cat not in ordered_categories:
+            ordered_categories.append(cat)
+
+    view_options = ['All'] + [CATEGORY_LABELS.get(cat, cat) for cat in ordered_categories]
+    selected_view = st.segmented_control(
+        'Select asset view',
+        options=view_options,
+        default='All',
+        selection_mode='single',
+        label_visibility='collapsed'
+    )
+
+    label_to_category = {v: k for k, v in CATEGORY_LABELS.items()}
+    if selected_view == 'All' or selected_view is None:
+        selected_categories = ordered_categories
+    else:
+        selected_categories = [label_to_category.get(selected_view, selected_view)]
+
+    filtered_assets = []
+    for category in selected_categories:
+        filtered_assets.extend(sorted(assets_by_category[category]))
+
+    if not filtered_assets:
+        st.warning('No assets match the selected view.')
+        return
+
+    selected_assets = st.multiselect(
+        'Select individual assets',
+        options=filtered_assets,
+        default=filtered_assets
+    )
+
+    if not selected_assets:
+        st.warning('Please select at least one asset to analyze.')
         return
 
     # Build and display the heatmap matrix
