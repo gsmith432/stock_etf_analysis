@@ -270,18 +270,8 @@ def create_performance_matrix(cached_data):
         st.warning('No assets match the selected view.')
         return
 
-    selected_assets = st.multiselect(
-        'Select individual assets',
-        options=filtered_assets,
-        default=filtered_assets
-    )
-
-    if not selected_assets:
-        st.warning('Please select at least one asset to analyze.')
-        return
-
     # Build and display the heatmap matrix
-    df, styled_df = build_matrix(cached_data, selected_assets, selected_periods)
+    df, styled_df = build_matrix(cached_data, filtered_assets, selected_periods)
 
     if df.empty or styled_df is None:
         st.error('No data could be retrieved for the selected assets.')
