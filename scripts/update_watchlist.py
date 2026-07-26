@@ -21,7 +21,8 @@ import yfinance as yf
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "scripts" / "watchlist_template.tsx"
-OUTPUT = ROOT / "canvases" / "growth-watchlist-and-api-review.canvas.tsx"
+# Cursor-managed canvases directory; the IDE only detects files here.
+OUTPUT = Path("/Users/gabe/.cursor/projects/Users-gabe-Desktop-DS-Projects-Claude-Code-Stock-Analysis/canvases/growth-watchlist-and-api-review.canvas.tsx")
 
 STOCKS = [
     # (rank, ticker, company, sector, yf_ticker, rev_growth, driver)
@@ -61,7 +62,7 @@ STOCKS = [
     (34, "APH", "Amphenol", "Electronics", "APH", "51.7%", "Interconnects for AI / EV / defense"),
     (35, "SCCO", "Southern Copper", "Materials", "SCCO", "17.4%", "Copper demand / electrification"),
     (36, "ALNY", "Alnylam", "Biotech", "ALNY", "65.2%", "RNAi therapies / rare disease"),
-    (37, "AL", "Air Lease", "Aircraft Leasing", "AL", "810.5%", "Airline fleet recovery"),
+    (37, "DELL", "Dell Technologies", "Technology Hardware", "DELL", "35.4%", "AI servers / PowerEdge / infrastructure"),
     (38, "BRK-B", "Berkshire Hathaway", "Conglomerate", "BRK-B", "50.2%", "Insurance / rising interest income"),
     (39, "FIVE", "Five Below", "Retail", "FIVE", "22.9%", "Value retail expansion"),
     (40, "NBIX", "Neurocrine Biosciences", "Biotech", "NBIX", "21.4%", "Neurology / endocrine therapies"),
@@ -155,10 +156,16 @@ CRYPTOS = [
 ]
 
 
-def fmt_price(value: Optional[float]) -> str:
+def fmt_price_stock(value: Optional[float]) -> str:
     if value is None or value != value:
         return "—"
-    if value >= 1000:
+    return f"${value:,.2f}"
+
+
+def fmt_price_crypto(value: Optional[float]) -> str:
+    if value is None or value != value:
+        return "—"
+    if value >= 10:
         return f"${value:,.2f}"
     if value >= 1:
         return f"${value:,.4f}"
@@ -177,33 +184,49 @@ def fmt_large(value: Optional[float]) -> str:
     return f"${value:,.0f}"
 
 
-def fetch_stock(ticker: str, fund_ticker: str = "") -> dict:
-    """Return price/mktcap/revenue/netincome for a stock ticker."""
+def _get_stock_data(ticker: str) -> dict:
+    info = yf.Ticker(ticker).info
+    price = info.get("currentPrice") or info.get("regularMarketPrice") or info.get("previousClose")
+    mcap = info.get("marketCap")
+    rev = info.get("totalRevenue")
+    ni = info.get("netIncomeToCommon")
+    return {
+        "price": fmt_price_stock(price),
+        "marketCap": fmt_large(mcap),
+        "revenue": fmt_large(rev),
+        "netIncome": fmt_large(ni),
+    }
+
+
+def fetch_stock(ticker: str) -> dict:
+    """Return price/mktcap/revenue/netincome for a stock ticker with retry."""
     try:
-        info = yf.Ticker(ticker).info
-        price = info.get("currentPrice") or info.get("regularMarketPrice") or info.get("previousClose")
-        mcap = info.get("marketCap")
-        rev = info.get("totalRevenue")
-        ni = info.get("netIncomeToCommon")
-        return {
-            "price": fmt_price(price),
-            "marketCap": fmt_large(mcap),
-            "revenue": fmt_large(rev),
-            "netIncome": fmt_large(ni),
-        }
+        return _get_stock_data(ticker)
     except Exception as e:
-        print(f"  yfinance error for {ticker}: {e}")
-        return {"price": "—", "marketCap": "—", "revenue": "—", "netIncome": "—"}
+        print(f"  yfinance error for {ticker}, retrying: {e}")
+        time.sleep(1)
+        try:
+            return _get_stock_data(ticker)
+        except Exception as e2:
+            print(f"  yfinance retry failed for {ticker}: {e2}")
+            return {"price": "—", "marketCap": "—", "revenue": "—", "netIncome": "—"}
 
 
 def fetch_etf(ticker: str) -> str:
     try:
         info = yf.Ticker(ticker).info
         price = info.get("currentPrice") or info.get("regularMarketPrice") or info.get("previousClose")
-        return fmt_price(price)
+        return fmt_price_stock(price)
     except Exception as e:
-        print(f"  yfinance error for ETF {ticker}: {e}")
-        return "—"
+        print(f"  yfinance error for ETF {ticker}, retrying: {e}")
+        time.sleep(1)
+        try:
+            info = yf.Ticker(ticker).info
+            price = info.get("currentPrice") or info.get("regularMarketPrice") or info.get("previousClose")
+            return fmt_price_stock(price)
+        except Exception as e2:
+            print(f"  yfinance retry failed for ETF {ticker}: {e2}")
+            return "—"
 
 
 def fetch_crypto() -> dict:
@@ -268,7 +291,7 @@ def build_crypto_data() -> str:
     prices = fetch_crypto()
     lines = []
     for rank, ticker, name, cg_id, category, thesis, risk in CRYPTOS:
-        price = fmt_price(prices.get(cg_id))
+        price = fmt_price_crypto(prices.get(cg_id))
         line = (
             f"  {{ rank: {rank}, ticker: {escape(ticker)}, name: {escape(name)}, "
             f"price: {escape(price)}, category: {escape(category)}, "

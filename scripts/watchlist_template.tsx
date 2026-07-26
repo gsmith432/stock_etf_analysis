@@ -40,8 +40,8 @@ const APIS = [
     freeTier: "5 req/sec; no hard daily cap",
     assets: "US stocks, ETFs",
     realtime: "Yes",
-    supports: "Price, daily bars, some fundamentals",
-    notes: "Best free source for stocks/ETFs; no crypto",
+    supports: "Price, daily bars (fundamentals limited)",
+    notes: "Best free price feed for stocks/ETFs; no crypto; use yfinance/FMP for fundamentals",
   },
   {
     provider: "Twelve Data",
@@ -68,7 +68,7 @@ const APIS = [
     assets: "Stocks, futures, options, crypto",
     realtime: "Yes",
     supports: "Price, ticks, order book",
-    notes: "Commercial-friendly; high-volume raw data",
+    notes: "Commercial-friendly; high-volume raw data; no fundamentals",
   },
   {
     provider: "CoinGecko",
@@ -94,8 +94,8 @@ const APIS = [
     freeTier: "None",
     assets: "Stocks, ETFs, crypto, forex",
     realtime: "Yes",
-    supports: "Price, market cap, fundamentals, aggregates",
-    notes: "Most reliable paid consolidated feed",
+    supports: "Price, market cap, aggregates",
+    notes: "Most reliable paid consolidated price feed; fundamentals via separate provider",
   },
 ];
 
