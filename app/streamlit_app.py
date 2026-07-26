@@ -9,6 +9,9 @@ import subprocess
 # Add the project root directory to sys.path to import from code folder
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, project_root)
+sys.path.insert(0, os.path.join(project_root, 'code'))
+
+from buy_signals import build_signal_lookup, compute_buy_signals, filter_buy_summary
 
 # Period configuration shared across the dashboard
 PERIOD_CONFIG = {
@@ -23,6 +26,20 @@ PERIOD_CONFIG = {
 # market-chart history to 365 days.
 
 DEFAULT_PERIODS = ['1M', '3M', '6M', '1Y']
+
+SIGNAL_LABELS = {
+    'momentum': 'Momentum',
+    'pullback': 'Pullback',
+    'avoid': 'Avoid',
+}
+
+LABEL_TO_SIGNAL = {label: key for key, label in SIGNAL_LABELS.items()}
+
+SIGNAL_ROW_STYLES = {
+    'momentum': 'background-color: #d4edda; color: #155724; font-weight: 600;',
+    'pullback': 'background-color: #fff3cd; color: #856404; font-weight: 600;',
+    'avoid': 'background-color: #f8d7da; color: #721c24; font-weight: 600;',
+}
 
 
 def load_cached_data():
@@ -135,25 +152,53 @@ def format_period_cell(value):
     return f'{value:+.2f}%'
 
 
-def build_matrix(cached_data, selected_assets, selected_period_labels):
+def get_buy_summary(cached_data):
+    """Return precomputed buy summary, computing on the fly for older caches."""
+    buy_summary = cached_data.get('buy_summary')
+    if buy_summary:
+        return buy_summary
+    return compute_buy_signals(cached_data.get('assets', {}))
+
+
+def style_signal_column(series):
+    """Apply row-level signal styling to the Signal column."""
+    styles = []
+    for value in series:
+        signal_key = LABEL_TO_SIGNAL.get(value)
+        if signal_key in SIGNAL_ROW_STYLES:
+            styles.append(SIGNAL_ROW_STYLES[signal_key])
+        else:
+            styles.append('background-color: #f8f9fa; color: #6c757d;')
+    return styles
+
+
+def build_matrix(cached_data, selected_assets, selected_period_labels, signal_lookup=None):
     """Build a DataFrame and styled DataFrame for the performance matrix."""
     period_keys = [PERIOD_CONFIG[label]['key'] for label in selected_period_labels]
+    signal_lookup = signal_lookup or {}
 
     rows = []
     for asset_name in selected_assets:
         asset_data = cached_data['assets'].get(asset_name, {})
         analysis = asset_data.get('analysis')
+        signal_key = signal_lookup.get(asset_name)
 
         if not analysis or 'periods' not in analysis:
-            row = {'Asset': asset_name}
+            row = {
+                'Asset': asset_name,
+                'Signal': SIGNAL_LABELS.get(signal_key, '—'),
+            }
             row['Current'] = float('nan')
             for label in selected_period_labels:
                 row[label] = float('nan')
             rows.append(row)
             continue
 
-        row = {'Asset': asset_name}
-        row['Current'] = float(analysis.get('current_price', float('nan')))
+        row = {
+            'Asset': asset_name,
+            'Signal': SIGNAL_LABELS.get(signal_key, '—'),
+            'Current': float(analysis.get('current_price', float('nan'))),
+        }
 
         for label, key in zip(selected_period_labels, period_keys):
             period_data = analysis['periods'].get(key, {})
@@ -168,15 +213,25 @@ def build_matrix(cached_data, selected_assets, selected_period_labels):
     if df.empty:
         return df, None
 
-    column_order = ['Asset', 'Current'] + selected_period_labels
+    column_order = ['Asset', 'Signal', 'Current'] + selected_period_labels
     df = df[column_order]
+
+    signal_keys = [
+        signal_lookup.get(asset_name)
+        for asset_name in df['Asset']
+    ]
 
     styler = df.style \
         .format(format_current_cell, na_rep='No Data', subset=['Current']) \
         .format(format_period_cell, na_rep='No Data', subset=selected_period_labels) \
         .apply(style_period_column, subset=selected_period_labels) \
+        .apply(lambda _: [
+            SIGNAL_ROW_STYLES.get(signal_key, 'background-color: #f8f9fa; color: #212529; font-weight: 600;')
+            for signal_key in signal_keys
+        ], subset=['Asset']) \
+        .apply(style_signal_column, subset=['Signal']) \
         .set_properties(**{'text-align': 'center'}) \
-        .set_properties(subset=['Asset'], **{'text-align': 'left', 'font-weight': 'bold'})
+        .set_properties(subset=['Asset'], **{'text-align': 'left'})
 
     return df, styler
 
@@ -198,6 +253,100 @@ def compute_summary(df, period_labels):
     avg_loss = sum(losses) / len(losses) if losses else 0
 
     return avg_change, avg_gain, avg_loss
+
+
+def build_buy_summary_table(items):
+    """Convert buy summary entries into a display DataFrame."""
+    if not items:
+        return pd.DataFrame(columns=['Asset', 'Ticker', 'Category', 'Short Avg', 'Long Avg', 'Score'])
+
+    return pd.DataFrame([
+        {
+            'Asset': item['asset'],
+            'Ticker': item['ticker'],
+            'Category': item['category'],
+            'Short Avg': f"{item['short_avg']:+.2f}%",
+            'Long Avg': f"{item['long_avg']:+.2f}%",
+            'Score': f"{item['score']:+.2f}",
+        }
+        for item in items
+    ])
+
+
+def build_buy_picks_export(buy_summary):
+    """Build CSV export for momentum and pullback picks."""
+    rows = []
+    for signal_type in ('momentum', 'pullback'):
+        for item in buy_summary.get(signal_type, []):
+            rows.append({
+                'Signal': SIGNAL_LABELS[signal_type],
+                'Asset': item['asset'],
+                'Ticker': item['ticker'],
+                'Category': item['category'],
+                'Short Avg %': item['short_avg'],
+                'Long Avg %': item['long_avg'],
+                'Score': item['score'],
+            })
+    return pd.DataFrame(rows)
+
+
+def render_buy_summary(cached_data, selected_categories):
+    """Display the daily buy summary section."""
+    buy_summary = filter_buy_summary(get_buy_summary(cached_data), selected_categories)
+    counts = buy_summary['counts']
+    computed_at = buy_summary.get('computed_at') or cached_data.get('fetch_timestamp')
+
+    st.subheader('Buy Summary')
+    st.caption(
+        f"Daily momentum screen as of {pd.to_datetime(computed_at).strftime('%Y-%m-%d %H:%M:%S')}. "
+        'Not financial advice.'
+    )
+
+    if not cached_data.get('buy_summary'):
+        st.info('Buy summary was computed from the current cache. Run Refresh Data to persist it daily.')
+
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.metric('Momentum', counts['momentum'])
+    with col2:
+        st.metric('Pullback', counts['pullback'])
+    with col3:
+        st.metric('Avoid', counts['avoid'])
+
+    tab_momentum, tab_pullback, tab_avoid = st.tabs(['Momentum', 'Pullback', 'Avoid'])
+
+    with tab_momentum:
+        st.write('Positive across 7D, 14D, 1M, 3M, 6M, and 1Y.')
+        st.dataframe(
+            build_buy_summary_table(buy_summary.get('momentum', [])),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+    with tab_pullback:
+        st.write('3M, 6M, and 1Y positive with short-term weakness in 7D, 14D, or 1M.')
+        st.dataframe(
+            build_buy_summary_table(buy_summary.get('pullback', [])),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+    with tab_avoid:
+        st.write('3M, 6M, and 1Y all negative.')
+        st.dataframe(
+            build_buy_summary_table(buy_summary.get('avoid', [])),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+    export_df = build_buy_picks_export(buy_summary)
+    if not export_df.empty:
+        st.download_button(
+            'Export top picks (Momentum + Pullback)',
+            data=export_df.to_csv(index=False),
+            file_name='buy_picks.csv',
+            mime='text/csv',
+        )
 
 
 def create_performance_matrix(cached_data):
@@ -270,8 +419,16 @@ def create_performance_matrix(cached_data):
         st.warning('No assets match the selected view.')
         return
 
+    buy_summary = get_buy_summary(cached_data)
+    signal_lookup = build_signal_lookup(buy_summary)
+
     # Build and display the heatmap matrix
-    df, styled_df = build_matrix(cached_data, filtered_assets, selected_periods)
+    df, styled_df = build_matrix(
+        cached_data,
+        filtered_assets,
+        selected_periods,
+        signal_lookup=signal_lookup,
+    )
 
     if df.empty or styled_df is None:
         st.error('No data could be retrieved for the selected assets.')
@@ -294,6 +451,8 @@ def create_performance_matrix(cached_data):
             st.metric('Average Loss', f'{avg_loss:.2f}%' if avg_loss != 0 else '0.00%')
     else:
         st.info('No data available for summary statistics.')
+
+    render_buy_summary(cached_data, selected_categories)
 
 
 def create_watchlist(cached_data):

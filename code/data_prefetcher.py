@@ -7,9 +7,11 @@ Fetches all asset data and saves to JSON files for Streamlit app consumption.
 import json
 import csv
 import os
+import sys
 from datetime import datetime
 from typing import Dict, List, Any
 from data_fetcher import analyze_price_performance
+from buy_signals import compute_buy_signals
 
 
 def load_tickers_from_csv() -> List[Dict[str, Any]]:
@@ -119,6 +121,19 @@ def fetch_all_asset_data() -> Dict[str, Any]:
     return results
 
 
+def attach_buy_summary(data: Dict[str, Any]) -> Dict[str, Any]:
+    """Compute and attach the daily buy summary to the cache payload."""
+    data['buy_summary'] = compute_buy_signals(data.get('assets', {}))
+    return data
+
+
+def load_data_cache() -> Dict[str, Any]:
+    """Load the existing cache file, if present."""
+    cache_file = os.path.join(os.path.dirname(__file__), '..', 'data_files', 'asset_data_cache.json')
+    with open(cache_file, 'r', encoding='utf-8') as file:
+        return json.load(file)
+
+
 def save_data_cache(data: Dict[str, Any]) -> str:
     """Save fetched data to JSON cache file."""
     cache_dir = os.path.join(os.path.dirname(__file__), '..', 'data_files')
@@ -137,8 +152,26 @@ def save_data_cache(data: Dict[str, Any]) -> str:
         return ""
 
 
+def refresh_buy_summary_only() -> None:
+    """Recompute buy_summary from the existing cache without refetching prices."""
+    print("♻️  Recomputing buy summary from existing cache...")
+    data = load_data_cache()
+    data = attach_buy_summary(data)
+    cache_file = save_data_cache(data)
+    counts = data['buy_summary']['counts']
+    print(f"  Momentum: {counts['momentum']}")
+    print(f"  Pullback: {counts['pullback']}")
+    print(f"  Avoid: {counts['avoid']}")
+    print(f"  Cache file: {cache_file}")
+
+
 def main():
     """Main function to fetch and cache all asset data."""
+    if '--signals-only' in sys.argv:
+        refresh_buy_summary_only()
+        print("\n✅ Buy summary refresh completed!")
+        return
+
     print("🚀 Starting asset data pre-fetch process...")
     print("=" * 60)
     
@@ -148,16 +181,20 @@ def main():
     if not data:
         print("❌ No data fetched")
         return
+
+    data = attach_buy_summary(data)
     
     # Save to cache
     cache_file = save_data_cache(data)
     
     if cache_file:
+        counts = data['buy_summary']['counts']
         print("\n📊 Fetch Summary:")
         print(f"  Total assets: {data['total_assets']}")
         print(f"  Successful: {data['successful_fetches']}")
         print(f"  Failed: {data['failed_fetches']}")
         print(f"  Success rate: {(data['successful_fetches'] / data['total_assets']) * 100:.1f}%")
+        print(f"  Buy signals: momentum={counts['momentum']}, pullback={counts['pullback']}, avoid={counts['avoid']}")
         print(f"  Cache file: {cache_file}")
         print(f"  Timestamp: {data['fetch_timestamp']}")
     
