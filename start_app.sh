@@ -39,10 +39,13 @@ try:
     with open(CACHE_FILE, "r", encoding="utf-8") as f:
         data = json.load(f)
     last_fetch = datetime.fromisoformat(data["fetch_timestamp"])
+    # Legacy caches used naive datetime.now() (host local). New writes are
+    # America/New_York-aware. Attach system local for naive values so the
+    # 10 AM EST cutoff is compared correctly on non-Eastern hosts.
     if last_fetch.tzinfo is None:
-        last_fetch = last_fetch.replace(tzinfo=EST)
-    else:
-        last_fetch = last_fetch.astimezone(EST)
+        local_tz = datetime.now().astimezone().tzinfo
+        last_fetch = last_fetch.replace(tzinfo=local_tz)
+    last_fetch = last_fetch.astimezone(EST)
 except Exception:
     print("true")
     raise SystemExit

@@ -304,7 +304,13 @@ def create_watchlist(cached_data):
             'Asset': asset_name,
             'Ticker': data.get('ticker', ''),
             'Category': category,
-            'Price': analysis.get('price', format_current_cell(analysis.get('current_price'))),
+            # Prefer history-derived current_price (same source as the matrix)
+            # so Yahoo .info "—" / mismatched quotes don't diverge across tabs.
+            'Price': (
+                format_current_cell(analysis['current_price'])
+                if analysis.get('current_price') is not None
+                else analysis.get('price', '—')
+            ),
             'Market Cap': analysis.get('market_cap', '—'),
             'Revenue': analysis.get('revenue', '—'),
             'Net Income': analysis.get('net_income', '—'),
@@ -330,14 +336,17 @@ def create_watchlist(cached_data):
 
 def run_prefetcher():
     """Run the data pre-fetcher and reload the dashboard."""
+    # Full refresh of ~120 Yahoo + CoinGecko assets with rate-limit sleeps
+    # routinely exceeds 10 minutes; allow up to 30 minutes.
+    prefetch_timeout_sec = 1800
     with st.spinner('Refreshing data from Yahoo Finance and CoinGecko...'):
         try:
             result = subprocess.run(
-                ['python3', 'code/data_prefetcher.py'],
+                [sys.executable, 'code/data_prefetcher.py'],
                 cwd=project_root,
                 capture_output=True,
                 text=True,
-                timeout=600,
+                timeout=prefetch_timeout_sec,
             )
             if result.returncode == 0:
                 st.success('Data refreshed successfully.')
@@ -345,6 +354,12 @@ def run_prefetcher():
             else:
                 st.error('Refresh failed.')
                 st.code(result.stderr)
+        except subprocess.TimeoutExpired:
+            st.error(
+                f'Refresh timed out after {prefetch_timeout_sec // 60} minutes. '
+                'The prefetcher may still be running; try again or run '
+                '`python code/data_prefetcher.py` from the project root.'
+            )
         except Exception as e:
             st.error(f'Error running refresh: {str(e)}')
 

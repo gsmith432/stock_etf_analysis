@@ -11,8 +11,6 @@ import time
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-import schedule
-
 from data_prefetcher import main as prefetch_main
 
 EST = ZoneInfo("America/New_York")
@@ -42,17 +40,14 @@ def main():
     # Run once immediately so the cache is populated on first start.
     refresh_job()
 
-    # Sleep until the next 10:00 AM EST, then schedule every 24 hours.
-    wait = _seconds_until_10am_est()
-    print(f"Sleeping {wait / 3600:.1f} hours until 10:00 AM EST...\n")
-    time.sleep(wait)
-    refresh_job()
-
-    schedule.every(24).hours.do(refresh_job)
-
+    # Always sleep until the next clock-aligned 10:00 AM EST. Anchoring to
+    # wall-clock time (not "24 hours after the previous job finished") keeps
+    # long prefetch runs from drifting the daily schedule later each day.
     while True:
-        schedule.run_pending()
-        time.sleep(60)
+        wait = _seconds_until_10am_est()
+        print(f"Sleeping {wait / 3600:.1f} hours until 10:00 AM EST...\n")
+        time.sleep(wait)
+        refresh_job()
 
 
 if __name__ == "__main__":

@@ -15,8 +15,9 @@ import requests
 import yfinance as yf
 
 # Tickers where the Yahoo Finance symbol differs from the display ticker.
+# Note: ALL-PJ is Yahoo's preferred Series J symbol; do not map it to ALL
+# (common stock).
 YF_OVERRIDES = {
-    "ALL-PJ": "ALL",
     "HCII": "HCI",
 }
 
@@ -169,14 +170,25 @@ def analyze_price_performance(ticker: str, category: str = "Stock") -> Optional[
         fundamentals = get_stock_fundamentals(ticker)
         results.update(fundamentals)
 
+    # Prefer the history-derived current price for display consistency across
+    # the watchlist and performance matrix (Yahoo .info can be missing/"—").
+    results["price"] = _fmt_price(current_price)
+
+    latest_date = pd.Timestamp(df.iloc[-1]["Date"])
+
     for period_name, days_back in PERIODS.items():
         try:
-            if len(df) <= days_back:
-                historical_price = float(df.iloc[0]["Close"])
-                actual_days = len(df) - 1
+            # Index by calendar days, not trading-day row offsets. Equity daily
+            # series skip weekends/holidays, so iloc[-30] is ~6 weeks, not 1 month.
+            target_date = latest_date - pd.Timedelta(days=days_back)
+            prior = df[df["Date"] <= target_date]
+            if prior.empty:
+                hist_row = df.iloc[0]
             else:
-                historical_price = float(df.iloc[-(days_back + 1)]["Close"])
-                actual_days = days_back
+                hist_row = prior.iloc[-1]
+
+            historical_price = float(hist_row["Close"])
+            actual_days = int((latest_date - pd.Timestamp(hist_row["Date"])).days)
 
             price_change = current_price - historical_price
             percent_change = (price_change / historical_price) * 100 if historical_price else 0
@@ -187,7 +199,7 @@ def analyze_price_performance(ticker: str, category: str = "Stock") -> Optional[
                 "percent_change": round(percent_change, 2),
                 "actual_days_back": actual_days,
             }
-        except (IndexError, KeyError) as e:
+        except (IndexError, KeyError, TypeError, ValueError):
             results["periods"][period_name] = {
                 "error": f"Insufficient data for {period_name} analysis"
             }

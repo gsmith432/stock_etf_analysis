@@ -9,7 +9,10 @@ import csv
 import os
 from datetime import datetime
 from typing import Dict, List, Any
+from zoneinfo import ZoneInfo
 from data_fetcher import analyze_price_performance
+
+EST = ZoneInfo("America/New_York")
 
 
 def load_tickers_from_csv() -> List[Dict[str, Any]]:
@@ -62,7 +65,7 @@ def fetch_all_asset_data() -> Dict[str, Any]:
         return {}
     
     results = {
-        'fetch_timestamp': datetime.now().isoformat(),
+        'fetch_timestamp': datetime.now(EST).isoformat(),
         'total_assets': len(tickers_data),
         'successful_fetches': 0,
         'failed_fetches': 0,
